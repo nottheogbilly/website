@@ -42,3 +42,36 @@ body {
   background-color: #555;
   border-radius: 4px;
 }
+
+.yt-button {
+  border: none;
+  background-color: #e0022f;
+  color: #ffffff;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.dc-button {
+  border: none;
+  background-color: #632ded;
+  color: #ffffff;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.tw-button {
+  border: none;
+  background-color: #2175bf;
+  color: #ffffff;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.gh-button {
+  border: none;
+  background-color: #2b2b2b;
+  color: #ffffff;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
