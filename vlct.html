@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Live Checker</title>
+
+    <style>
+        body {
+            background: #181818;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 26px;
+        }
+
+        #result {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        #updated {
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div style="text-align:center">
+    <h1>Is Velocity1230 live right now?</h1>
+
+    <div id="result">CHECKING...</div>
+    <p id="updated"></p>
+</div>
+
+<script>
+const handle = "velocity1230";
+
+
+async function checkLive() {
+    const result = document.getElementById("result");
+    const updated = document.getElementById("updated");
+
+    result.textContent = "CHECKING...";
+    result.style.color = "white";
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+
+    try {
+        const youtubeURL =
+            `https://www.youtube.com/@${handle}/live`;
+
+        const proxyURL =
+            "https://proxy.cors.dev/" + youtubeURL;
+
+        const response = await fetch(proxyURL, {
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const html = await response.text();
+
+        const isLive =
+            html.includes('"isLiveNow":true') ||
+            html.includes('"isLive":true');
+
+        result.textContent = isLive ? "YES" : "NO";
+        result.style.color = isLive ? "#00ff66" : "#ff4444";
+
+        updated.textContent =
+            "Last checked: " + new Date().toLocaleTimeString();
+
+    } catch (error) {
+        result.textContent =
+            error.name === "AbortError" ? "TIMEOUT" : "ERROR";
+
+        result.style.color = "#ffaa00";
+        updated.textContent = "Could not check YouTube.";
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+
+checkLive();
+setInterval(checkLive, 60000);
+</script>
+
+</body>
+</html>
